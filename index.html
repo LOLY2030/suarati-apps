@@ -55,12 +55,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-badge {
       width: 40px;
@@ -128,12 +123,7 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    .date-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .date-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .date-pill {
       flex: 1;
@@ -147,14 +137,7 @@
       min-width: 120px;
     }
 
-    .ring-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 8px 0 4px;
-    }
-
+    .ring-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0 4px; }
     .ring-num { font-size: 34px; font-weight: 900; color: var(--pink); line-height: 1.1; }
     .ring-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
@@ -201,16 +184,21 @@
     .meal-title { font-weight: 800; font-size: 14px; }
     .meal-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .pill-low { background: var(--mint-soft); color: #065f46; }
     .pill-med { background: var(--amber-soft); color: #92400e; }
     .pill-high { background: var(--peach-soft); color: #9f1239; }
+
+    .auto-box {
+      background: #fdf4ff;
+      border: 1px solid #f5d0fe;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #6b21a8;
+      line-height: 1.5;
+    }
 
     .bottom-nav {
       position: fixed;
@@ -242,11 +230,7 @@
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      background: var(--pink-soft);
-      color: #be185d;
-    }
-
+    .nav-btn.active { background: var(--pink-soft); color: #be185d; }
     .nav-icon { font-size: 17px; line-height: 1; }
 
     .modal-backdrop {
@@ -311,11 +295,10 @@
   <div class="toast" id="toast"></div>
 
   <main class="container">
-    <!-- TAB 1: DAILY -->
     <section id="tab-daily">
       <div class="card hero-scan">
         <h2>صوّري أكلك أو امسحي الباركود</h2>
-        <p>تقدير سريع للوجبات وتقييم الحمل الجلايسيمي لدعم توازن الإنسولين مع PCOS.</p>
+        <p>تقدير تلقائي سريع عند اختيار الصورة وتقييم الحمل الجلايسيمي لدعم توازن الإنسولين مع PCOS.</p>
         <div class="grid-2">
           <button class="btn btn-primary" style="justify-content:center; padding:11px;" onclick="openCameraModal()">📷 تصوير وجبة</button>
           <button class="btn" style="justify-content:center; padding:11px;" onclick="openBarcodeModal()">🏷️ مسح باركود</button>
@@ -343,7 +326,7 @@
         <div class="ring-wrap">
           <div class="ring-label">المتبقي اليوم</div>
           <div class="ring-num" id="remaining-kcal">1600</div>
-          <div class="ring-label" id="target-summary">الهدف: 1600 • أكلتِ: 0 • حرق: 0</div>
+          <div class="ring-label" id="target-summary">الهدف: 1600 • أكلتِ: 0</div>
         </div>
 
         <div class="grid-3" style="margin-top:14px;">
@@ -381,7 +364,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: FOODS & RECIPES -->
     <section id="tab-foods" class="hidden">
       <div class="card">
         <h3 style="margin:0 0 10px; font-size:15px;">أطعمة عربية وصحية جاهزة</h3>
@@ -424,7 +406,6 @@
       </div>
     </section>
 
-    <!-- TAB 3: PCOS & CALCULATOR -->
     <section id="tab-pcos" class="hidden">
       <div class="card">
         <h3 style="margin:0 0 10px; font-size:15px;">حاسبة الاحتياج ووضع PCOS</h3>
@@ -479,7 +460,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: STATS -->
     <section id="tab-stats" class="hidden">
       <div class="card">
         <h3 style="margin:0 0 10px; font-size:15px;">الوزن ومحيط الخصر</h3>
@@ -498,7 +478,6 @@
       </div>
     </section>
 
-    <!-- TAB 5: BACKUP & SYNC -->
     <section id="tab-sync" class="hidden">
       <div class="card">
         <h3 style="margin:0 0 8px; font-size:15px;">نسخ احتياطي ونقل البيانات</h3>
@@ -532,7 +511,6 @@
     </button>
   </nav>
 
-  <!-- QUICK ADD MODAL -->
   <div class="modal-backdrop" id="quick-add-modal" onclick="closeOnBackdrop(event, 'quick-add-modal')">
     <div class="modal-sheet">
       <h3 style="margin:0 0 12px;">إضافة وجبة</h3>
@@ -571,30 +549,35 @@
     </div>
   </div>
 
-  <!-- CAMERA MODAL -->
   <div class="modal-backdrop" id="camera-modal" onclick="closeOnBackdrop(event, 'camera-modal')">
     <div class="modal-sheet">
-      <h3 style="margin:0 0 10px;">تقدير سعرات الوجبة بالصورة</h3>
-      <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">اختاري صورة وجبتك ثم عدّلي التقدير قبل الحفظ.</p>
+      <h3 style="margin:0 0 8px;">تقدير سعرات الوجبة بالصورة</h3>
+      <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">بمجرد اختيار الصورة أو التقاطها، يحلل التطبيق إضاءتها وكثافتها ويعبّئ السعرات والماكروز تلقائياً.</p>
       <input type="file" id="meal-photo-input" accept="image/*" capture="environment" onchange="handleMealPhoto(event)" style="margin-bottom:12px;" />
-      <img id="meal-photo-preview" class="hidden" style="width:100%; max-height:200px; object-fit:cover; border-radius:16px; margin-bottom:12px;" alt="معاينة الوجبة" />
+      <img id="meal-photo-preview" class="hidden" style="width:100%; max-height:190px; object-fit:cover; border-radius:16px; margin-bottom:12px;" alt="معاينة الوجبة" />
+      <div class="auto-box" id="cam-auto-status">في انتظار اختيار صورة الوجبة لحساب القيم التقديرية تلقائياً...</div>
       <div class="field">
-        <label>نوع الطبق التقديري</label>
-        <select id="cam-preset" onchange="fillCameraEstimate()">
-          <option value="bowl">طبق متوازن (بروتين + خضار + حبوب كاملة)</option>
-          <option value="rice">وجبة أرز مع لحم أو دجاج</option>
-          <option value="salad">سلطة مشبعة بالبروتين والدهون الصحية</option>
-          <option value="sweet">حلى أو سناك خفيف</option>
-        </select>
+        <label>اسم / نوع الوجبة</label>
+        <input type="text" id="cam-label" placeholder="وجبة مصوّرة" />
       </div>
       <div class="grid-2">
         <div class="field">
           <label>السعرات التقديرية</label>
-          <input type="number" id="cam-kcal" value="420" />
+          <input type="number" id="cam-kcal" value="380" />
         </div>
         <div class="field">
           <label>البروتين (g)</label>
-          <input type="number" id="cam-p" value="30" />
+          <input type="number" id="cam-p" value="26" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>الكارب (g)</label>
+          <input type="number" id="cam-c" value="32" />
+        </div>
+        <div class="field">
+          <label>الدهون (g)</label>
+          <input type="number" id="cam-f" value="12" />
         </div>
       </div>
       <div class="grid-2">
@@ -604,7 +587,6 @@
     </div>
   </div>
 
-  <!-- BARCODE MODAL -->
   <div class="modal-backdrop" id="barcode-modal" onclick="closeOnBackdrop(event, 'barcode-modal')">
     <div class="modal-sheet">
       <h3 style="margin:0 0 10px;">بحث منتج بالباركود</h3>
@@ -618,7 +600,6 @@
     </div>
   </div>
 
-  <!-- INSTALL MODAL -->
   <div class="modal-backdrop" id="install-modal" onclick="closeOnBackdrop(event, 'install-modal')">
     <div class="modal-sheet">
       <h3 style="margin:0 0 10px;">تثبيت سُعرتي على جوالك</h3>
@@ -633,7 +614,6 @@
 
   <script>
     const STORAGE_KEY = "suarati_v1_data";
-
     const PRESET_FOODS = [
       { name: "صدر دجاج مشوي (150g)", kcal: 248, p: 46, c: 0, f: 5, fiber: 0 },
       { name: "أرز مسلوق أو بخاري (150g)", kcal: 195, p: 4, c: 42, f: 1, fiber: 1 },
@@ -642,7 +622,6 @@
       { name: "بيضتان مسلوقتان", kcal: 144, p: 12, c: 1, f: 10, fiber: 0 },
       { name: "تمر سكري (3 حبات)", kcal: 180, p: 1, c: 48, f: 0, fiber: 4 }
     ];
-
     const defaultState = {
       dayOffset: 0,
       cyclePhase: "normal",
@@ -652,7 +631,6 @@
       recipes: [],
       measurements: []
     };
-
     let state = loadState();
 
     function loadState() {
@@ -684,9 +662,7 @@
     }
 
     function getDayData(key = getDateKey()) {
-      if (!state.days[key]) {
-        state.days[key] = { meals: [], water: 0 };
-      }
+      if (!state.days[key]) state.days[key] = { meals: [], water: 0 };
       return state.days[key];
     }
 
@@ -705,16 +681,8 @@
       return { label: "حمل جلايسيمي مرتفع — أضيفي أليافاً وبروتيناً", cls: "pill-high" };
     }
 
-    function changeDay(delta) {
-      state.dayOffset += delta;
-      saveState();
-    }
-
-    function updateCyclePhase(val) {
-      state.cyclePhase = val;
-      saveState();
-    }
-
+    function changeDay(delta) { state.dayOffset += delta; saveState(); }
+    function updateCyclePhase(val) { state.cyclePhase = val; saveState(); }
     function addWater(delta) {
       const day = getDayData();
       day.water = Math.max(0, Math.min(20, (day.water || 0) + delta));
@@ -732,9 +700,22 @@
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
-
     function openQuickAddModal() { openModal("quick-add-modal"); }
-    function openCameraModal() { fillCameraEstimate(); openModal("camera-modal"); }
+
+    function openCameraModal() {
+      document.getElementById("meal-photo-input").value = "";
+      const img = document.getElementById("meal-photo-preview");
+      img.src = "";
+      img.classList.add("hidden");
+      document.getElementById("cam-auto-status").textContent = "في انتظار اختيار صورة الوجبة لحساب القيم التقديرية تلقائياً...";
+      document.getElementById("cam-label").value = "وجبة مصوّرة";
+      document.getElementById("cam-kcal").value = 380;
+      document.getElementById("cam-p").value = 26;
+      document.getElementById("cam-c").value = 32;
+      document.getElementById("cam-f").value = 12;
+      openModal("camera-modal");
+    }
+
     function openBarcodeModal() { openModal("barcode-modal"); }
     function openInstallModal() { openModal("install-modal"); }
 
@@ -772,33 +753,67 @@
       closeModal("quick-add-modal");
     }
 
+    function estimateNutritionFromImage(imgEl) {
+      const canvas = document.createElement("canvas");
+      const size = 48;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, size, size);
+      const data = ctx.getImageData(0, 0, size, size).data;
+
+      let rSum = 0, gSum = 0, bSum = 0, darkPixels = 0, warmPixels = 0, greenPixels = 0;
+      const totalPixels = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        rSum += r; gSum += g; bSum += b;
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum < 85) darkPixels++;
+        if (r > g + 22 && r > b + 22) warmPixels++;
+        if (g > r + 10 && g > b + 8) greenPixels++;
+      }
+
+      const avgLum = 0.299 * (rSum / totalPixels) + 0.587 * (gSum / totalPixels) + 0.114 * (bSum / totalPixels);
+      const darkRatio = darkPixels / totalPixels;
+      const warmRatio = warmPixels / totalPixels;
+      const greenRatio = greenPixels / totalPixels;
+
+      if (greenRatio > 0.16) return { label: "طبق خضار وبروتين تقديري", kcal: 310, p: 26, c: 18, f: 13 };
+      if (warmRatio > 0.22 && darkRatio > 0.12) return { label: "وجبة مطبوخة / لحوم تقديرية", kcal: 520, p: 32, c: 44, f: 20 };
+      if (avgLum > 175) return { label: "وجبة خفيفة أو فاتحة تقديرية", kcal: 280, p: 16, c: 30, f: 9 };
+      if (darkRatio > 0.20) return { label: "وجبة غنية بالبروتين تقديرية", kcal: 460, p: 35, c: 28, f: 19 };
+      return { label: "طبق متوازن تقديري", kcal: 390, p: 28, c: 34, f: 13 };
+    }
+
     function handleMealPhoto(e) {
       const file = e.target.files[0];
       if (!file) return;
       const img = document.getElementById("meal-photo-preview");
-      img.src = URL.createObjectURL(file);
+      const statusEl = document.getElementById("cam-auto-status");
+      statusEl.textContent = "جاري تحليل الصورة وحساب القيم التقديرية...";
+
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const est = estimateNutritionFromImage(img);
+        document.getElementById("cam-label").value = est.label;
+        document.getElementById("cam-kcal").value = est.kcal;
+        document.getElementById("cam-p").value = est.p;
+        document.getElementById("cam-c").value = est.c;
+        document.getElementById("cam-f").value = est.f;
+        statusEl.textContent = `تم الحساب التلقائي (${est.label}) — راجعي الأرقام وعدّليها قبل الحفظ.`;
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
       img.classList.remove("hidden");
     }
 
-    function fillCameraEstimate() {
-      const type = document.getElementById("cam-preset").value;
-      const map = {
-        bowl: { kcal: 420, p: 30 },
-        rice: { kcal: 540, p: 28 },
-        salad: { kcal: 310, p: 24 },
-        sweet: { kcal: 260, p: 6 }
-      };
-      document.getElementById("cam-kcal").value = map[type].kcal;
-      document.getElementById("cam-p").value = map[type].p;
-    }
-
     function saveCameraMeal() {
-      const select = document.getElementById("cam-preset");
-      const label = select.options[select.selectedIndex].text;
+      const name = (document.getElementById("cam-label").value || "وجبة مصوّرة").trim();
       const kcal = Number(document.getElementById("cam-kcal").value) || 0;
       const p = Number(document.getElementById("cam-p").value) || 0;
-      const c = Math.max(5, Math.round((kcal - p * 4 - 90) / 4));
-      addMealToToday({ name: "📷 " + label, kcal, p, c, f: 10, fiber: 4 });
+      const c = Number(document.getElementById("cam-c").value) || 0;
+      const f = Number(document.getElementById("cam-f").value) || 0;
+      addMealToToday({ name: "📷 " + name, kcal, p, c, f, fiber: 4 });
       closeModal("camera-modal");
     }
 
@@ -832,10 +847,7 @@
       }
     }
 
-    function addBarcodeMeal(item) {
-      addMealToToday(item);
-      closeModal("barcode-modal");
-    }
+    function addBarcodeMeal(item) { addMealToToday(item); closeModal("barcode-modal"); }
 
     function renderPresetFoods() {
       const q = (document.getElementById("food-search").value || "").trim().toLowerCase();
@@ -887,14 +899,12 @@
       const act = Number(document.getElementById("calc-activity").value) || 1.375;
       const goal = Number(document.getElementById("calc-goal").value) || 0;
       const pcosFactor = Number(document.getElementById("calc-pcos").value) || 0;
-
       const bmr = 10 * w + 6.25 * h - 5 * age - 161;
       const tdee = bmr * act * (1 + pcosFactor);
       const kcal = Math.max(1200, Math.round(tdee + goal));
       const protein = Math.round((kcal * 0.30) / 4);
       const fat = Math.round((kcal * 0.30) / 9);
       const carbs = Math.max(40, Math.round((kcal - protein * 4 - fat * 9) / 4));
-
       state.profile = { weight: w, height: h, age, activity: act, goal, pcosFactor };
       state.targets = { kcal, protein, carbs, fat };
       saveState();
@@ -955,18 +965,15 @@
       const day = getDayData(key);
       const bonus = getCycleBonus();
       const targetKcal = state.targets.kcal + bonus;
-
       const eatenKcal = day.meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
       const eatenP = day.meals.reduce((s, m) => s + (Number(m.p) || 0), 0);
       const eatenC = day.meals.reduce((s, m) => s + (Number(m.c) || 0), 0);
       const eatenF = day.meals.reduce((s, m) => s + (Number(m.f) || 0), 0);
 
-      document.getElementById("current-date-label").textContent =
-        state.dayOffset === 0 ? `اليوم (${key})` : key;
+      document.getElementById("current-date-label").textContent = state.dayOffset === 0 ? `اليوم (${key})` : key;
       document.getElementById("cycle-phase").value = state.cyclePhase;
       document.getElementById("remaining-kcal").textContent = targetKcal - eatenKcal;
-      document.getElementById("target-summary").textContent =
-        `الهدف: ${targetKcal} • أكلتِ: ${eatenKcal}`;
+      document.getElementById("target-summary").textContent = `الهدف: ${targetKcal} • أكلتِ: ${eatenKcal}`;
       document.getElementById("m-protein").textContent = `${eatenP} / ${state.targets.protein}g`;
       document.getElementById("m-carbs").textContent = `${eatenC} / ${state.targets.carbs}g`;
       document.getElementById("m-fat").textContent = `${eatenF} / ${state.targets.fat}g`;
